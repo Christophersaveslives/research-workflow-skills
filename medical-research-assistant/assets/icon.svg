@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="512" height="512">
+<defs>
+<linearGradient id="base" x2=".75" y2="1"><stop stop-color="#f4faff"/><stop offset=".52" stop-color="#e0effa"/><stop offset="1" stop-color="#bed9ed"/></linearGradient>
+<linearGradient id="pane" x2=".8" y2="1"><stop stop-color="#fff" stop-opacity=".77"/><stop offset=".48" stop-color="#f4faff" stop-opacity=".34"/><stop offset="1" stop-color="#e4eff8" stop-opacity=".58"/></linearGradient>
+<linearGradient id="rim" x2=".65" y2="1"><stop stop-color="#fff" stop-opacity=".94"/><stop offset=".48" stop-color="#e8f1f8" stop-opacity=".42"/><stop offset="1" stop-color="#5e7688" stop-opacity=".65"/></linearGradient>
+<linearGradient id="lens" x2=".65" y2="1"><stop stop-color="#fff" stop-opacity=".63"/><stop offset=".53" stop-color="#e8f3fb" stop-opacity=".19"/><stop offset="1" stop-color="#c6dae8" stop-opacity=".62"/></linearGradient>
+<filter id="soft" x="-.4" y="-.4" width="1.8" height="1.8"><feGaussianBlur stdDeviation="3.6"/></filter>
+<path id="sheet" d="M77 47h65q5 0 8 4l27 28q3 3 3 8v101q0 13-13 13H77q-15 0-15-15V62q0-15 15-15Z"/>
+</defs>
+<rect x="6" y="7" width="244" height="242" rx="55" fill="url(#base)" stroke="url(#rim)" stroke-width="2"/>
+<use href="#sheet" transform="translate(2 5)" fill="#425c70" opacity=".19" filter="url(#soft)"/>
+<use href="#sheet" fill="url(#pane)" stroke="url(#rim)" stroke-width="2"/>
+<path d="M146 49v21q0 11 12 11h19" fill="#fafcf5" fill-opacity=".39" stroke="#fff" stroke-opacity=".42"/>
+<path d="M83 80h41m-41 16h29" fill="none" stroke="#809eb3" opacity=".64" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(0 5)" filter="url(#soft)" opacity=".23" fill="none" stroke="#354f63"><circle cx="151" cy="147" r="39" stroke-width="8"/><path d="m179 175 21 22" stroke-width="15" stroke-linecap="round"/></g>
+<path d="m177 174 23 24" stroke="#52758e" stroke-width="15" stroke-linecap="round"/><path d="m179 172 22 23" stroke="#b8cbd9" stroke-width="4" stroke-linecap="round"/>
+<circle cx="151" cy="147" r="39" fill="url(#lens)" stroke="url(#rim)" stroke-width="6"/>
+<path d="M119 141a33 33 0 0 1 27-26" stroke="white" stroke-opacity=".79" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M151 132v30m-15-15h30" stroke="#52758e" stroke-width="10" stroke-linecap="round"/>
+</svg>

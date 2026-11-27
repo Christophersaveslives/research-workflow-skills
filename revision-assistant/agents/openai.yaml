@@ -1,0 +1,13 @@
+interface:
+  display_name: Revision Assistant
+  short_description: Revise documents and skills with clear, concise edits
+  default_prompt: "使用 $revision-assistant，按我的要求审阅或直接修订指定内容。"
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: false
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas

@@ -1,0 +1,13 @@
+interface:
+  display_name: "Medical Research Assistant"
+  short_description: "Develop and advance medical research projects"
+  default_prompt: "使用 $medical-research-assistant，根据现有资料和进展，协助建立或持续推进我的医学研究课题。"
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+policy:
+  allow_implicit_invocation: false
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"

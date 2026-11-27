@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="512" height="512">
+<defs>
+<linearGradient id="base" x2=".75" y2="1"><stop stop-color="#f4faff"/><stop offset=".52" stop-color="#e0effa"/><stop offset="1" stop-color="#bed9ed"/></linearGradient>
+<linearGradient id="pane" x2=".8" y2="1"><stop stop-color="#fff" stop-opacity=".77"/><stop offset=".48" stop-color="#f4faff" stop-opacity=".34"/><stop offset="1" stop-color="#e4eff8" stop-opacity=".58"/></linearGradient>
+<linearGradient id="rim" x2=".65" y2="1"><stop stop-color="#fff" stop-opacity=".94"/><stop offset=".48" stop-color="#e8f1f8" stop-opacity=".42"/><stop offset="1" stop-color="#5e7688" stop-opacity=".65"/></linearGradient>
+<linearGradient id="lens" x2=".65" y2="1"><stop stop-color="#fff" stop-opacity=".63"/><stop offset=".53" stop-color="#e8f3fb" stop-opacity=".19"/><stop offset="1" stop-color="#c6dae8" stop-opacity=".62"/></linearGradient>
+<filter id="soft" x="-.4" y="-.4" width="1.8" height="1.8"><feGaussianBlur stdDeviation="3.6"/></filter>
+<path id="sheet" d="M77 47h65q5 0 8 4l27 28q3 3 3 8v101q0 13-13 13H77q-15 0-15-15V62q0-15 15-15Z"/>
+</defs>
+<rect x="6" y="7" width="244" height="242" rx="55" fill="url(#base)" stroke="url(#rim)" stroke-width="2"/>
+<path d="M75 47h68l27 28v106q0 14-14 14H75q-13 0-13-13V60q0-13 13-13Z" fill="url(#pane)" stroke="url(#rim)" stroke-width="3"/><path d="M143 48v18q0 9 10 9h16" fill="#f8fcff" opacity=".68"/><path d="M84 85h41m-41 19h59m-59 19h42" stroke="#52758e" opacity=".55" stroke-width="5" stroke-linecap="round"/><path d="m86 151 7 7 13-16" fill="none" stroke="#52758e" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><g transform="rotate(40 165 134)"><rect x="157" y="81" width="16" height="95" rx="5" fill="#52758e"/><path d="m157 174 8 19 8-19Z" fill="#ece4dc"/><path d="m162 187 3 6 3-6Z" fill="#52758e"/><path d="M161 93v70" stroke="white" opacity=".5" stroke-width="2"/></g></svg>

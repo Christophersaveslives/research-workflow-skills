@@ -1,0 +1,14 @@
+interface:
+  display_name: Project Handoff
+  short_description: 保存长项目的目标、成果、决定与下一步，让新对话核验后继续工作
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+  brand_color: '#298F7A'
+  default_prompt: "使用 $project-handoff，按我的要求保存项目交接记录，或从已有记录接续工作。"
+policy:
+  allow_implicit_invocation: false
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
