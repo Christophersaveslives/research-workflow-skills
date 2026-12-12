@@ -1,7 +1,7 @@
 interface:
   display_name: "Medical Research Assistant"
-  short_description: "Develop and advance medical research projects"
-  default_prompt: "使用 $medical-research-assistant，根据现有资料和进展，协助建立或持续推进我的医学研究课题。"
+  short_description: "协助医学课题设计、分析和写作，通过研究方案记录进展并接续课题"
+  default_prompt: "使用 $medical-research-assistant，根据现有材料建立或推进课题，交接时从工作版研究方案接续。"
   icon_small: "assets/icon.svg"
   icon_large: "assets/icon.svg"
 policy:
