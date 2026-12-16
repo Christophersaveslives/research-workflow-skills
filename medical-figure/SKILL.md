@@ -1,9 +1,10 @@
 ---
 name: medical-figure
 description: >-
-  制作、修改、选型和审查医学科研论文图，尤其是细胞外囊泡（EV）、动物、细胞、组织学、活体成像、
-  Western blot、qPCR 和组学数据。用于小样本比较、配对或纵向图、火山图、热图、图像与定量拼版、
-  投稿规格核查，以及按需撰写图注、核对 Results 或修订审稿图。默认交付图片和可复现绘图代码。
+  为医学科研论文选图、绘图、改图和审图，尤其适合动物实验、细胞实验和组学研究。
+  支持组织学、活体成像、Western blot 和 qPCR 等数据。用于小样本比较、配对或纵向图、
+  火山图、热图、图像与定量拼版和投稿规格核查。按需撰写图注、核对 Results 或修订审稿图。
+  默认交付图片和可复现绘图代码。
   Use for biomedical manuscript figures, source-data checks and journal artwork preflight.
 ---
 
