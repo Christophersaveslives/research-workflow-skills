@@ -1,5 +1,8 @@
 """Offline style picker. No experimental data, server, or precomputed downloads.
 
+Run "python preview.py preview.html" for a standalone synthetic group picker.
+For other designs, supply one sketch per chart using the following interface.
+
 write_preview(path, stem="Fig1", title="…", subtitle="…",
     charts={"dots": ("散点图", "图中符号的含义"), ...},
     palettes={"p1": ("配色名称", ["#436573", ...]), ...}, render=sketch)
@@ -103,3 +106,31 @@ def write_preview(path, *, stem, title, subtitle, charts, palettes, render, note
     template = Path(__file__).with_name("preview.html").read_text(encoding="utf8")
     with Path(path).open("x", encoding="utf8") as f:
         f.write(template.replace("<!--PREVIEW_DATA-->", data.replace("<", r"\u003c")))
+
+
+def main():
+    from argparse import ArgumentParser
+    from sketches import group_options
+
+    parser = ArgumentParser(description="用模拟数据生成独立分组图的离线预览。")
+    parser.add_argument("output", type=Path, nargs="?", default=Path("figure-preview.html"), help="新 HTML 文件")
+    parser.add_argument("--title", default="独立分组图", help="页面标题")
+    parser.add_argument("--groups", nargs="+", help="按显示顺序列出 2 至 4 个组名")
+    parser.add_argument("--reference", help="指定共同参照组，启用显著性着色示意")
+    args = parser.parse_args()
+    if args.output.suffix.lower() != ".html":
+        parser.error("请指定 .html 输出路径。")
+    stem = re.sub(r"[^\w-]+", "_", args.output.stem).strip("_") or "preview"
+    try:
+        write_preview(args.output, stem=stem, title=args.title, subtitle="交互预览",
+                      note="各图共用模拟数据。期刊风格仅供版式参考。",
+                      **group_options(args.groups, args.reference))
+    except FileExistsError:
+        parser.error("文件已存在，请换一个输出文件名。")
+    except (ValueError, OSError) as exc:
+        parser.error(str(exc))
+    print(args.output)
+
+
+if __name__ == "__main__":
+    main()

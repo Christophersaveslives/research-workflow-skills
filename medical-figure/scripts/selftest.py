@@ -41,6 +41,34 @@ class SyntheticChecks(unittest.TestCase):
         named = figureforge_palettes(src, 2, picks={"ok": ("warm", "cool")})
         self.assertEqual(named["ok"][1], ["#445566", "#112233"])
 
+    def test_standalone_preview(self):
+        # Run outside the project, without site packages or a palette file.
+        for name in ("preview.py", "preview.html", "journal_styles.py", "sketches.py"):
+            (self.root / name).write_bytes(Path(__file__).with_name(name).read_bytes())
+
+        def generate(name, *args):
+            subprocess.run([sys.executable, "-E", "-S", "-B", "preview.py", name, *args],
+                           cwd=self.root, check=True, capture_output=True)
+            page = (self.root / name).read_text(encoding="utf-8")
+            return json.loads(page.split('id="input">')[1].split('</script>')[0])
+
+        data = generate("demo.html")
+        self.assertEqual([x[0] for x in data["charts"]], ["dots", "box", "sd", "horizontal"])
+        self.assertEqual(len(data["figures"]), 4)
+        self.assertEqual(len(data["palettes"]), 16)
+        self.assertTrue(all(len(set(colors)) == 4 for _, _, colors in data["palettes"]))
+        self.assertEqual({key for key, _ in data["significance_demo"]["items"]},
+                         {"reference", "significant", "not_significant"})
+        self.assertTrue(all(svg.count('data-role="marker"') == 20 for svg in data["figures"]))
+        pair = generate("two.html", "--groups", "X", "Y")
+        self.assertIsNone(pair["significance_demo"])
+        self.assertFalse(any('data-sim="only"' in s for s in pair["figures"]))
+        three = generate("three.html", "--groups", "X", "对照", "Y", "--reference", "对照")
+        self.assertEqual(three["significance_demo"]["slots"]["reference"], 1)
+        self.assertEqual([k for k, _ in three["roles"]], ["X", "对照", "Y"])
+        self.assertTrue(all(s.count('data-role="marker"') == 15 for s in three["figures"]))
+        self.assertEqual(three["palettes"][0][2][1], data["palettes"][0][2][0])
+
     def test_preview_independent_choices(self):
         page = self.root / "preview.html"
 

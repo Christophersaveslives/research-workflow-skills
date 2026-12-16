@@ -15,9 +15,15 @@
 
 ## 医学论文绘图
 
-用少量示意数据生成离线预览，在浏览器中切换图型、期刊风格和配色。可固定一版并排比较，再把选好的方案发回对话。模拟显著性只演示着色效果，正式图使用已核实的统计结果。投稿时另行核对目标期刊的要求。
+使用 Python 3.10 或更高版本，在仓库根目录运行以下命令，打开生成的 `preview.html` 即可试用。预览只用 Python 标准库，无需实验数据、FigureForge 或项目脚本。
 
-默认交付 PDF、SVG、PNG 预览和可复现的绘图代码。使用配套脚本需要 Python 3.10 或更高版本及[绘图依赖](medical-figure/scripts/requirements.txt)。初次使用可按[绘图与复现说明](medical-figure/references/rendering.md)运行合成数据示例，无需准备实验数据。
+```sh
+python medical-figure/scripts/preview.py preview.html
+```
+
+页面用四组模拟点展示 4 种图型、5 种版式和 16 套配色。可以固定一版对比，再把选好的方案发回对话。模拟显著性仅演示着色效果，正式图使用已核实的统计结果。自定义组名和参照组见[交互预览](medical-figure/references/rendering.md#交互预览)。
+
+正式绘图需安装[绘图依赖](medical-figure/scripts/requirements.txt)。默认交付 PDF、SVG、PNG 预览和可复现代码。投稿时另行核对目标期刊的要求。
 
 ## 换对话时从哪里接手
 
