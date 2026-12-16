@@ -1,0 +1,105 @@
+"""Offline style picker. No experimental data, server, or precomputed downloads.
+
+write_preview(path, stem="Fig1", title="…", subtitle="…",
+    charts={"dots": ("散点图", "图中符号的含义"), ...},
+    palettes={"p1": ("配色名称", ["#436573", ...]), ...}, render=sketch)
+
+sketch(chart_key) returns one self-contained schematic SVG (str or bytes).
+Mark fills with data-series="0", "1", ... in palette order. For strokes, add
+data-paint="stroke". Mark axes, tick marks, axis titles and points with
+data-role="axis", "tick", "axis-label" and "marker" respectively. Optional
+hidden "guide" or "frame" groups can be shown by a style. Use local SVG only.
+For role-based colors, provide roles={group_key: display_label, ...} in sketch
+order and use a {group_key: hex} mapping instead of a list in each palette.
+Optional significance_demo holds synthetic legend items, palette slots and a caption.
+Use data-sim="only" display="none" for comparison annotations and data-sim="hide"
+for elements exclusive to the default view. Never supply real statistics here.
+"""
+import json
+from math import isfinite
+from pathlib import Path
+import re
+from xml.etree import ElementTree as ET
+from journal_styles import STYLES
+
+
+def figureforge_palettes(path, series, *, picks=None):
+    """Read local swatches without running JS. Optional picks map palette IDs to named accents."""
+    if type(series) is not int or series < 1:
+        raise ValueError("Provide a positive series count")
+    raw = Path(path).read_text(encoding="utf-8-sig")
+    palettes = {}
+    entries = re.findall(r'^\s*(\w+):\s*\{\s*name:\s*"([^"]+)"(.*?)defaultSequence:\s*\[([^]]*)\]',
+                         raw, flags=re.M | re.S)
+    for key, name, attributes, seq in entries:
+        if picks is None:
+            colors = re.findall(r'"(#[a-fA-F0-9]{6})"', seq)[:series]
+        elif key in picks:
+            swatches = dict(re.findall(r'(\w+):\s*"(#[a-fA-F0-9]{6})"', attributes))
+            colors = [swatches[k] for k in picks[key] if k in swatches]
+        else:
+            continue
+        unique = {c.upper() for c in colors}
+        if len(colors) == len(unique) == series and "#FFFFFF" not in unique:
+            palettes[key] = name, colors
+    return palettes
+
+
+def _template(svg, limit):
+    namespace = "http://www.w3.org/2000/svg"
+    root = ET.fromstring(svg)
+    if root.tag != f"{{{namespace}}}svg" or "viewBox" not in root.attrib:
+        raise ValueError("Expected a standalone SVG with viewBox")
+    box = [float(n) for n in re.split(r"[\s,]+", root.get("viewBox").strip())]
+    if len(box) != 4 or not all(map(isfinite, box)) or min(box[2:]) <= 0:
+        raise ValueError("SVG viewBox must contain four numbers with positive width and height")
+    ET.register_namespace("", namespace)
+    for node in root.iter():
+        index = node.attrib.pop("data-series", None)
+        if index is None:
+            continue
+        paint = node.attrib.pop("data-paint", "fill")
+        if paint not in ("fill", "stroke") or not 0 <= int(index) < limit:
+            raise ValueError("Check the paint attribute and number of colors in each palette")
+        node.set(paint, f"__MF_{int(index)}__")
+    return ET.tostring(root, encoding="unicode")
+
+
+def write_preview(path, *, stem, title, subtitle, charts, palettes, render, note="", original_width_mm=89,
+                  roles=None, significance_demo=None):
+    if (type(original_width_mm) not in (int, float)
+            or not isfinite(original_width_mm) or original_width_mm <= 0):
+        raise ValueError("Provide a positive original figure width in mm")
+    if not charts or not palettes or any(not re.fullmatch(r"[\w-]+", k)
+                                         for k in [stem, *charts, *palettes]):
+        raise ValueError("Supply chart types, palettes and simple keys")
+    if roles:
+        if any(not isinstance(colors, dict) or set(colors) != set(roles)
+               for _, colors in palettes.values()):
+            raise ValueError("Each palette needs a color for every group key")
+        palettes = {k: (name, [colors[group] for group in roles])
+                    for k, (name, colors) in palettes.items()}
+    for label, colors in palettes.values():
+        if not colors or not all(re.fullmatch(r"#[a-fA-F0-9]{6}", c) for c in colors):
+            raise ValueError("Use six-digit hex colors")
+    limit = min(len(colors) for _, colors in palettes.values())
+    if significance_demo is not None:
+        slots, items = significance_demo["slots"], significance_demo["items"]
+        if (any(len(colors) != len(items) for _, colors in palettes.values())
+                or any(key not in slots for key, _ in items)
+                or not significance_demo.get("caption")):
+            raise ValueError("Supply one simulated label and color role per series")
+        for slot in slots.values():
+            if not (type(slot) is int and 0 <= slot < limit or
+                    isinstance(slot, str) and re.fullmatch(r"#[a-fA-F0-9]{6}", slot)):
+                raise ValueError("Use a valid palette index or hex color for each comparison role")
+    config = dict(stem=stem, title=title, subtitle=subtitle, note=note, styles=STYLES,
+                  significance_demo=significance_demo,
+                  original_width_mm=original_width_mm, roles=list((roles or {}).items()),
+                  charts=[[k, *v] for k, v in charts.items()],
+                  palettes=[[k, *v] for k, v in palettes.items()],
+                  figures=[_template(render(k), limit) for k in charts])
+    data = json.dumps(config, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    template = Path(__file__).with_name("preview.html").read_text(encoding="utf8")
+    with Path(path).open("x", encoding="utf8") as f:
+        f.write(template.replace("<!--PREVIEW_DATA-->", data.replace("<", r"\u003c")))

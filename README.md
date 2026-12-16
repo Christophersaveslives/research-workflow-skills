@@ -1,16 +1,23 @@
 # 科研工作流技能
 
-三个可独立使用的 Codex 技能，分别用于医学课题推进与接续、文档修订，以及没有主文档的非科研长期项目交接。可以只安装其中一个。
+四个可独立安装的 Codex 技能，分别用于医学课题推进与接续、文档修订、项目交接和医学论文绘图。
 
 ## 选用与调用
 
-三个技能都需要显式调用。在 Codex 对话中输入技能名（以 `$` 开头），再写下任务。下面每条示例都可以单独发送。
+在 Codex 对话中输入以 `$` 开头的技能名，再写下任务。前三个技能需要显式调用，医学论文绘图也可根据任务自动匹配。下面每条示例都可以单独发送。
 
 | 技能 | 适用场景 | 调用示例 |
 | --- | --- | --- |
 | [医学科研助手](medical-research-assistant/SKILL.md) | 设计、推进或交接医学课题，以研究方案作为接续入口 | `$medical-research-assistant 现有样本只够做两组比较。请结合研究方案，评估哪项比较最能回答主要问题。` |
 | [修订助手](revision-assistant/SKILL.md) | 精简文档或技能中的防御性表述和重复内容，保留原意、必要限制和执行条件 | `$revision-assistant 请精简方案中的“研究终点”一节，保留分组和指标，先给我看替换稿。` |
 | [项目交接](project-handoff/SKILL.md) | 为没有主文档的非科研长期项目保存交接记录或接续工作 | `$project-handoff 这个展览筹备项目只有分散的文件。请保存当前进度和下一步，给我一条新对话开场词。` |
+| [医学论文绘图](medical-figure/SKILL.md) | 为动物、细胞、细胞外囊泡（EV）和组学研究选图、绘图，核对投稿规格 | `$medical-figure 每只小鼠测了三个视野。请先核对实验单位，用示意数据预览两种图型。选定后用完整数据出图并提供复现代码。` |
+
+## 医学论文绘图
+
+用少量示意数据生成离线预览，在浏览器中切换图型、期刊风格和配色。可固定一版并排比较，再把选好的方案发回对话。模拟显著性只演示着色效果，正式图使用已核实的统计结果。投稿时另行核对目标期刊的要求。
+
+默认交付 PDF、SVG、PNG 预览和可复现的绘图代码。使用配套脚本需要 Python 3.10 或更高版本及[绘图依赖](medical-figure/scripts/requirements.txt)。初次使用可按[绘图与复现说明](medical-figure/references/rendering.md)运行合成数据示例，无需准备实验数据。
 
 ## 换对话时从哪里接手
 
@@ -24,13 +31,14 @@
 
 ## 安装
 
-在 Codex 对话中发送以下请求。按需保留要安装的目录名：
+在 Codex 对话中发送以下请求，按需保留要安装的目录名。
 
 ```text
 $skill-installer 请从 https://github.com/Christophersaveslives/research-workflow-skills 安装以下技能目录
 medical-research-assistant
 revision-assistant
 project-handoff
+medical-figure
 ```
 
 也可以下载本仓库，将所需技能的整个目录复制到用户主目录的 `.agents/skills/` 下。例如，安装后的文件路径应为 `~/.agents/skills/project-handoff/SKILL.md`。如果技能尚未出现在列表中，重启 Codex 后再试。[Codex 官方技能文档](https://developers.openai.com/codex/skills/)
