@@ -19,6 +19,7 @@ from medplot import canvas, intervals, image_panel, volcano
 from render import render, tick_warnings, write_json
 from preview import figureforge_palettes, write_preview
 from journal_styles import STYLES
+from sketches import group_options, observed_sketch
 
 
 class SyntheticChecks(unittest.TestCase):
@@ -68,6 +69,48 @@ class SyntheticChecks(unittest.TestCase):
         self.assertEqual([k for k, _ in three["roles"]], ["X", "对照", "Y"])
         self.assertTrue(all(s.count('data-role="marker"') == 15 for s in three["figures"]))
         self.assertEqual(three["palettes"][0][2][1], data["palettes"][0][2][0])
+
+        mixed = generate("mixed.html", "--panels", "groups:终点一", "groups:终点二", "longitudinal:随访")
+        a, b, c = mixed["panels"]
+        self.assertEqual(a["charts"], b["charts"])
+        self.assertNotEqual(a["key"], b["key"])
+        self.assertEqual(c["title"], "随访")
+        self.assertEqual([p["significance"] for p in mixed["panels"]], [True, True, False])
+        self.assertEqual(len(mixed["figures"]), 7)
+        solo = generate("follow.html", "--panels", "longitudinal")
+        self.assertIsNone(solo["significance_demo"])
+        self.assertEqual(solo["figures"], mixed["figures"][4:])
+        self.assertEqual([s.count('data-role="marker"') for s in solo["figures"]], [60, 12, 12])
+        self.assertFalse(any('data-sim=' in s for s in solo["figures"]))
+        with self.assertRaises(subprocess.CalledProcessError):
+            generate("invalid.html", "--panels", "groups", "unknown")
+        self.assertFalse((self.root / "invalid.html").exists())
+
+    def test_per_indicator_preview(self):
+        options = group_options(["X", "Y"], "X", ["groups:终点一", "groups:终点二", "longitudinal:随访"])
+        labels = ["X", "Y"]
+        def observed(key, kind):
+            data = {"groups_1": [[1, 3], [2, 3, 5]], "groups_2": [[1, 3], [6, 5, 9]],
+                    "longitudinal_3": [[[1, 2, 1], [2, 4, 3]], [[2, 3, 2], [1, 4, 3], [3, 6, 5]]]}
+            return observed_sketch(kind, data[key], labels=labels, axis="Signal (a.u.)", maximum=10)
+
+        page = self.root / "views.html"
+        write_preview(page, stem="views", title="Example", subtitle="", observed=observed, **options)
+        html = page.read_text(encoding="utf8")
+        config = json.loads(html.split('id="input">')[1].split('</script>')[0])
+        a, b, c = [p["observed"] for p in config["panels"]]
+        self.assertNotEqual(a["dots"], b["dots"])
+        self.assertEqual(a["box"].count('data-role="marker"'), 5)
+        self.assertEqual(c["tracks"].count('data-role="marker"'), 15)
+        self.assertEqual(c["trend_sd"].count('data-role="marker"'), 6)
+        self.assertTrue(all("Observed data" in s and "data-sim" not in s
+                            for group in (a, b, c) for s in group.values()))
+        self.assertNotIn("observed", options["panels"][0])
+        self.assertNotIn("Observed data", "".join(config["figures"]))
+        with self.assertRaises(ValueError):
+            observed_sketch("dots", [[1, 2], [3, 20]], labels=labels, axis="Y", maximum=10)
+        with self.assertRaises(ValueError):
+            observed_sketch("tracks", [[[1, 2], [1, 3]]] * 2, labels=labels, axis="Y", maximum=5)
 
     def test_preview_independent_choices(self):
         page = self.root / "preview.html"

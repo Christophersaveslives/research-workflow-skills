@@ -11,17 +11,20 @@
 | [医学科研助手](medical-research-assistant/SKILL.md) | 设计、推进或交接医学课题，以研究方案作为接续入口 | `$medical-research-assistant 现有样本只够做两组比较。请结合研究方案，评估哪项比较最能回答主要问题。` |
 | [修订助手](revision-assistant/SKILL.md) | 精简文档或技能中的防御性表述和重复内容，保留原意、必要限制和执行条件 | `$revision-assistant 请精简方案中的“研究终点”一节，保留分组和指标，先给我看替换稿。` |
 | [项目交接](project-handoff/SKILL.md) | 为没有主文档的非科研长期项目保存交接记录或接续工作 | `$project-handoff 这个展览筹备项目只有分散的文件。请保存当前进度和下一步，给我一条新对话开场词。` |
-| [医学论文绘图](medical-figure/SKILL.md) | 为动物实验、细胞实验和组学研究选图、绘图，核对投稿规格 | `$medical-figure 每只小鼠测了三个视野。请先核对实验单位，用示意数据预览两种图型。选定后用完整数据出图并提供复现代码。` |
+| [医学论文绘图](medical-figure/SKILL.md) | 为动物实验、细胞实验和组学研究选图、绘图，核对投稿规格 | `$medical-figure 请先核对实验单位，把终点比较和纵向变化放在同一页预览。我逐图选好样式后，再用完整数据出图并提供复现代码。` |
 
 ## 医学论文绘图
 
-使用 Python 3.10 或更高版本，在仓库根目录运行以下命令，打开生成的 `preview.html` 即可试用。预览只用 Python 标准库，无需实验数据、FigureForge 或项目脚本。
+用 Python 3.10 或更高版本在仓库根目录运行以下任一命令，再用浏览器打开生成的 HTML 文件。第一条生成单张分组图，第二条把终点比较和纵向变化放在同一页。两种示例均使用模拟数据，只需 Python 标准库，无需 FigureForge 或项目脚本。
 
 ```sh
 python medical-figure/scripts/preview.py preview.html
+python medical-figure/scripts/preview.py figures.html --panels groups:终点比较 longitudinal:纵向变化
 ```
 
-页面用四组模拟点展示 4 种图型、5 种版式和 16 套配色。可以固定一版对比，再把选好的方案发回对话。模拟显著性仅演示着色效果，正式图使用已核实的统计结果。自定义组名和参照组见[交互预览](medical-figure/references/rendering.md#交互预览)。
+点击页首图名切换指标。每张图独立保留图型、期刊风格和配色。分组图有 4 种图型，纵向图有 3 种，均可选 5 种版式和 16 套配色。需要统一风格时，点击「将期刊和配色应用到全部」，各图的图型和着色方式保持不变。选好后可用「复制全部方案」发回对话，或用「保存全部方案」下载文件，日后重新打开。
+
+预览实测数据时，助手会根据项目表格整理分组、指标和配对关系，再接入[交互预览](medical-figure/references/rendering.md#交互预览)。含实测图的网页留在项目内。显著性着色演示使用单独的模拟数据，正式图只采用已核实的统计结果。
 
 正式绘图需安装[绘图依赖](medical-figure/scripts/requirements.txt)。默认交付 PDF、SVG、PNG 预览和可复现代码。投稿时另行核对目标期刊的要求。
 

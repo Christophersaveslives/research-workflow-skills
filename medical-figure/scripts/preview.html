@@ -13,7 +13,7 @@ h1,h2,p,figure{margin:0}
 [hidden]{display:none!important}
 .wrap{width:min(1536px,calc(100% - 64px));margin-inline:auto}
 header{background:white;border-bottom:1px solid var(--line)}
-.masthead,.brand,.tools,.titleLine,.previewHead,.actions,.roleKey,.roleKey span,.privacy,.context,button,figcaption .row{display:flex;align-items:center}
+.masthead,.brand,.tools,.titleLine,.previewHead,.actions,.roleKey,.roleKey span,.privacy,.context,button,.comparison .row{display:flex;align-items:center}
 .masthead{min-height:72px;gap:20px}
 .brand{gap:10px;font-size:16px;font-weight:600;white-space:nowrap}
 .context{gap:12px;min-width:0;padding-left:20px;border-left:1px solid var(--line)}
@@ -50,11 +50,11 @@ figure{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:cen
 .roleKey i{flex:none;width:10px;height:10px;border-radius:50%}
 #stage.split .roleKey,figure.simulated .roleKey{display:grid;grid-template-columns:repeat(2,auto);gap:6px 18px}
 #stage.split .roleKey{font-size:12px}
-figcaption{width:100%;min-width:0;margin-bottom:12px;font-size:12px;color:var(--sub);line-height:1.5;overflow-wrap:anywhere}
-figcaption .row{justify-content:space-between;min-height:30px;margin-bottom:3px;gap:5px}
-figcaption b{font-size:13px;color:var(--ink)}
-figcaption button{font-size:12px;min-height:28px;padding:3px 10px}
-figcaption .current{color:var(--accent)}
+.comparison{width:100%;min-width:0;margin-bottom:12px;font-size:12px;color:var(--sub);line-height:1.5;overflow-wrap:anywhere}
+.comparison .row{justify-content:space-between;min-height:30px;margin-bottom:3px;gap:5px}
+.comparison b{font-size:13px;color:var(--ink)}
+.comparison button{font-size:12px;min-height:28px;padding:3px 10px}
+.comparison .current{color:var(--accent)}
 .caption{background:#f9fbfc;border-top:1px solid var(--light);padding:13px 22px;font-size:13px;border-radius:0 0 16px 16px;line-height:1.6}
 .notes{display:grid;gap:3px}
 #styleInfo{color:var(--sub);font-size:12px}
@@ -162,13 +162,13 @@ dialog::backdrop{background:#102d39a6}
   .identity p{font-size:12px;margin-top:2px}
   #stage{--room:clamp(165px,29vh,345px);padding:7px 12px 12px;gap:16px}
   #stage.split{--room:min(31vw,240px)}
-  figcaption{margin-bottom:3px}
+  .comparison{margin-bottom:3px}
   .measure{font-size:11px}
   .roleKey{font-size:12px;margin-top:13px;gap:4px 15px}
   .roleKey span{gap:5px}
   .roleKey i{width:9px;height:9px}
-  figcaption .row{min-height:27px}
-  figcaption button{min-height:26px;padding:2px 7px}
+  .comparison .row{min-height:27px}
+  .comparison button{min-height:26px;padding:2px 7px}
   .caption{padding:8px 12px;font-size:12px;border-radius:0 0 12px 12px}
   #styleInfo,#simNote,#note{font-size:11.5px}
   .workspace:has(#paletteBlock.active) .notes,
@@ -206,8 +206,8 @@ dialog::backdrop{background:#102d39a6}
   #stage.split .roleKey{font-size:10.5px}
   .roleKey span{white-space:normal;overflow-wrap:anywhere}
   .measure{gap:4px;font-size:10.5px}
-  figcaption{font-size:11px}
-  figcaption b,figcaption button{font-size:11px}
+  .comparison{font-size:11px}
+  .comparison b,.comparison button{font-size:11px}
   .options{gap:5px}
   #charts button{gap:7px;padding-inline:7px;font-size:12px}
   #palettes button{padding:3px;gap:4px;font-size:11.5px}
@@ -223,6 +223,84 @@ dialog::backdrop{background:#102d39a6}
   #palettes button{font-size:11px}
   #palettes .swatches{flex-basis:26%}
   .thumb{width:27px}
+}
+.demo.measured{color:#096c60;background:var(--pale)}
+#navigator,#figures,.figInfo,.tabSummary,.dots,.scope{display:flex;align-items:center}
+#navigator{gap:10px;margin-top:15px}
+#figures{flex:1;min-width:0;gap:8px;overflow-x:auto;scrollbar-width:thin;padding:2px 0;scroll-snap-type:x proximity}
+#figures button{flex:1 0 auto;min-width:145px;max-width:320px;text-align:left;padding:9px 12px;justify-content:flex-start;scroll-snap-align:center;border-radius:10px;gap:10px}
+#figures button:focus-visible{outline-offset:-3px}
+#figures b{font-size:12px;color:#607581;font-variant-numeric:tabular-nums}
+#figures [aria-pressed=true] b{color:var(--accent)}
+.figInfo{flex-direction:column;align-items:stretch;min-width:0;gap:4px}
+.figInfo strong{font-size:14px;overflow-wrap:anywhere}
+.tabSummary{gap:6px;white-space:nowrap;font-size:11px;font-weight:400;color:var(--sub)}
+.dots{gap:2px}
+.dots i{width:7px;height:7px;border-radius:50%}
+#navigator>button{padding:2px;flex:none;width:28px;color:var(--accent);font-size:20px}
+#navigator>button:disabled{opacity:.4}
+.scope{justify-content:space-between;gap:8px;margin-bottom:11px;padding-bottom:10px;border-bottom:1px solid var(--light)}
+.scope strong{font-size:13px;color:var(--accent)}
+.scope button{min-height:28px;font-size:12px;padding:4px 9px}
+.tabbed .workspace{margin-top:12px;min-height:calc(100dvh - 222px)}
+.tabbed .thumb{width:35px;height:26px}
+.chartText{display:grid;gap:2px;min-width:0}
+.chartText small{font-size:11.5px;line-height:1.3}
+.tabbed #charts button{text-align:left}
+#charts button:last-child:nth-child(3){grid-column:span 2}
+.tabbed #stage .measure{height:1.4em;line-height:1.1}
+.tabbed #detail strong{margin-right:7px}
+.tabbed #status span{white-space:pre-wrap}
+.tabbed #palettes{flex:none;grid-auto-rows:minmax(30px,1fr)}
+.tabbed .scope{margin-top:0}
+.tabbed #stage.split .roleKey span{white-space:normal;min-width:0}
+@media(min-width:881px) and (max-height:740px){
+  .tabbed .roleKey{margin-top:10px;font-size:12px}
+  .tabbed .caption{padding-block:6px}
+}
+@media(min-width:881px){
+  .tabbed #canvas #stage{--room:clamp(205px,calc(100dvh - 456px),625px)}
+  .tabbed #canvas #stage.split{--room:clamp(165px,min(25vw,calc(100dvh - 510px)),415px)}
+  .tabbed #palettes{max-height:clamp(118px,calc(100dvh - 700px),315px)}
+  .tabbed #charts button{padding-block:6px;gap:8px}
+}
+@media(min-width:881px) and (max-height:885px){
+  #navigator{margin-top:10px;gap:6px}
+  #figures button{padding:7px 9px}
+  .tabbed{--gap:9px}
+  .tabbed .workspace{min-height:calc(100dvh - 182px);margin-top:10px}
+  .tabbed .scope{margin-bottom:8px;padding-bottom:7px}
+  .tabbed #palettes{max-height:clamp(96px,calc(100dvh - 642px),275px)}
+  .tabbed #canvas #stage{--room:clamp(205px,calc(100dvh - 414px),465px)}
+  .tabbed #canvas #stage.split{--room:clamp(150px,min(25vw,calc(100dvh - 515px)),370px)}
+  .tabbed #charts button{padding-block:5px}
+}
+@media(max-width:880px){
+  #navigator{margin-top:8px;gap:5px}
+  #figures{gap:5px;scrollbar-width:none}
+  #figures button{padding:6px 8px;gap:6px;min-width:130px}
+  .figInfo strong{font-size:13px}
+  .figInfo{gap:2px}
+  #figures b{display:none}
+  .tabbed .workspace{min-height:0;margin-top:7px}
+  .scope{margin:0 0 4px;padding:0;border:none}
+  .scope button{min-height:28px}
+  .tabbed #tabs{margin-bottom:6px}
+  .tabbed #tabs button{padding-bottom:6px}
+  .tabbed #canvas #stage:not(.split){--room:clamp(176px,min(58vw,27dvh),320px)}
+  .tabbed #status{font-size:11px}
+  .tabbed .roleKey{margin-top:10px}
+  .tabbed #detail{font-size:11.5px}
+  .tabbed #charts button{padding:5px 6px;gap:6px}
+  .chartText small{font-size:10.5px}
+  .tabbed #palettes{max-height:clamp(98px,15dvh,185px)}
+}
+@media(max-width:390px){
+  .tabbed .thumb{width:25px}
+  .tabbed #charts button{gap:3px;padding-inline:4px}
+  .tabbed .previewHead{padding:8px 9px}
+  .tabbed .titleLine{gap:4px}
+  .tabbed .identity h2{font-size:15px}
 }
 </style>
 <header>
@@ -241,10 +319,15 @@ dialog::backdrop{background:#102d39a6}
 </div>
 </header>
 <main class="wrap">
+<nav id="navigator" aria-label="切换图稿" hidden>
+  <button id="previous" aria-label="上一张图" title="上一张图" hidden>‹</button>
+  <div id="figures" role="group" aria-label="选择要调整的图"></div>
+  <button id="next" aria-label="下一张图" title="下一张图" hidden>›</button>
+</nav>
 <div class="workspace">
 <section class="paper" aria-label="图稿预览">
   <div class="previewHead">
-    <div class="identity" aria-live="polite"><div class="titleLine"><h2 id="chosen"></h2><span class="demo">示意图 · 非实验数据</span></div><p id="summary"></p></div>
+    <div class="identity" aria-live="polite"><div class="titleLine"><h2 id="chosen"></h2><span class="demo" id="badge">示意图 · 非实验数据</span></div><p id="summary"></p></div>
     <div class="tools">
       <button id="pin" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="1.5"/><rect x="14" y="5" width="7" height="14" rx="1.5"/></svg><span id="pinLabel">固定对比</span></button>
       <button id="expand" aria-label="放大查看" title="放大查看"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span>放大</span></button>
@@ -257,6 +340,10 @@ dialog::backdrop{background:#102d39a6}
   </div>
 </section>
 <aside aria-label="图稿选项">
+  <div class="scope" id="scope" hidden>
+    <strong>仅修改当前图</strong>
+    <button id="apply" title="保留每张图的图型和着色方式">将期刊和配色应用到全部</button>
+  </div>
   <nav id="tabs" aria-label="选择类别">
     <button aria-controls="chartBlock" aria-pressed="true">图表类型</button>
     <button aria-controls="styleBlock" aria-pressed="false">期刊风格</button>
@@ -298,7 +385,12 @@ dialog::backdrop{background:#102d39a6}
 const $=id=>document.getElementById(id), model=JSON.parse($('input').textContent);
 const {charts,palettes,figures,styles,stem,roles}=model, ids=Object.keys(styles);
 const demo=model.significance_demo;
-let i=0,j=0,t=0,fixed=null,sim=!!demo && location.hash==='#significance';
+const multi=!!model.panels;
+const panels=model.panels||[{charts:charts.map(([key])=>key),significance:!!demo}];
+const indexOfChart=key=>charts.findIndex(([id])=>key===id);
+const defaults=p=>({chart:indexOfChart(p.charts[0]),palette:0,style:0,sim:false});
+let active=0, views=panels.map(defaults), pins=panels.map(()=>null), undo=null;
+if(panels[0].significance && location.hash==='#significance')views[0].sim=true;
 const make=(tag,txt='',cls='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=txt;return el};
 const nameOf=(a,b,c,s=false)=>[charts[a][1],styles[ids[c]].name,palettes[b][1]].join(' · ')+(s?' · 模拟显著性':'');
 const sigColors=b=>Object.fromEntries(Object.entries(demo.slots).map(([k,v])=>
@@ -346,8 +438,9 @@ function styled(svg,p,s){
 }
 function picture(a,b=null,c=0,s=false){
   const colors=b===null?null:fills(b,s);
-  const img=make('img'); img.alt=b===null?'':'示意图 · '+nameOf(a,b,c,s);
-  const svg=figures[a].replace(/__MF_(\d+)__/g,(_,n)=>b===null?'#59717a':colors[Number(n)]);
+  const data=b!==null&&!s&&panels[active].observed;
+  const img=make('img');img.alt=b===null?'':(data?'实测预览':'示意图')+' · '+nameOf(a,b,c,s);
+  const svg=(data?data[charts[a][0]]:figures[a]).replace(/__MF_(\d+)__/g,(_,n)=>b===null?'#59717a':colors[Number(n)]);
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(styled(svg,styles[ids[c]],s));
   return img;
 }
@@ -355,49 +448,117 @@ for(const k of ['title','subtitle'])$(k).textContent=model[k];
 document.title=model.title+' · 交互预览';
 $('note').textContent='示例宽度按同一比例显示，实际尺寸以导出为准。'+model.note;
 $('colorCount').textContent=palettes.length+' 套';
-$('modes').hidden=!demo;
-$('groupMode').onclick=()=>{sim=false;update()};
-$('sigMode').onclick=()=>{if(demo){sim=true;update()}};
+function edit(patch){
+  Object.assign(views[active],patch);
+  undo=null;update();
+}
+$('groupMode').onclick=()=>edit({sim:false});
+$('sigMode').onclick=()=>{if(panels[active].significance)edit({sim:true})};
+const tips={dots:'每个点是一个样本',box:'看中位数与分布',sd:'看均值和离散程度',horizontal:'各组按行排列',
+            tracks:'每条线是一个个体',trend:'均值线叠加个体点',trend_sd:'均值线带标准差'};
 function chartIcon(key,k){
   const paths={
     dots:'M5 15h9m7-6h9M7 18h.1M10 10h.1M12 19h.1M22 6h.1M25 13h.1M28 5h.1',
     box:'M5 10h8v8H5zM5 14h8m-4-8v4m0 8v3M21 5h8v10h-8zM21 9h8m-4-7v3m0 10v4',
     sd:'M9 7v14m-3 0h6M6 7h6M4 14h10M25 3v13m-3 0h6M22 3h6M20 9h10',
+    tracks:'M3 19L16 6L31 13M3 14L16 12L31 4M3 9L16 18L31 17',
+    trend:'M3 17L16 10L31 5M3 11h.5M5 21h.5M14 5h.5M17 15h.5M29 10h.5M31 17h.5',
+    trend_sd:'M5 16L17 8L29 12M5 11v10M2 11h6M2 21h6M17 3v10M14 3h6M14 13h6M29 6v12M26 6h6M26 18h6',
     horizontal:'M11 3v8m12 2v8M5 6h.1M8 8h.1M16 7h.1M18 18h.1M26 16h.1M30 18h.1'
   };
   if(!Object.hasOwn(paths,key))return picture(k);
   const img=make('img');img.alt='';
   const path='<path d="'+paths[key]+'" fill="none" stroke="#38736f" stroke-width="'+
-    (key==='box'||key==='sd'?1.7:2.8)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+    (['box','sd','tracks','trend_sd'].includes(key)?1.7:2.8)+'" stroke-linecap="round" stroke-linejoin="round"/>';
   img.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 24">'+path+'</svg>');
   return img;
 }
-charts.forEach(([key,name],k)=>{
-  const button=make('button'), thumb=make('span','','thumb');
-  thumb.setAttribute('aria-hidden','true');thumb.append(chartIcon(key,k));button.append(thumb,make('span',name));
-  button.onclick=()=>{i=k;update()};$('charts').append(button);
-});
+function chartButtons(){
+  const row=$('charts');row.replaceChildren();
+  for(const key of panels[active].charts){
+    const k=indexOfChart(key),button=make('button'),thumb=make('span','','thumb');
+    thumb.setAttribute('aria-hidden','true');thumb.append(chartIcon(key,k));
+    const text=make('span',charts[k][1],'chartText');
+    if(multi && Object.hasOwn(tips,key))text.append(make('small',tips[key]));
+    button.append(thumb,text);button.title=charts[k][2];button.onclick=()=>edit({chart:k});
+    row.append(button);
+  }
+}
+function show(n){
+  if(n<0||n>=panels.length)return;
+  active=n;undo=null;
+  $('stage').classList.remove('split');$('stage').replaceChildren();
+  chartButtons();update();revealPalette();
+  if(multi){
+    $('previous').disabled=n===0;$('next').disabled=n===panels.length-1;
+    const strip=$('figures'),btn=strip.children[n],r=btn.getBoundingClientRect(),box=strip.getBoundingClientRect();
+    if(r.left<box.left||r.right>box.right)strip.scrollLeft+=r.left-box.left+(r.width-box.width)/2;
+  }
+}
+function refreshTab(n){
+  const el=$('figures').children[n], {chart,palette,style,sim}=views[n];
+  el.setAttribute('aria-pressed',String(active===n));
+  const colors=make('span','','dots');
+  for(const color of fills(palette,sim)){
+    const dot=make('i');dot.style.background=color;colors.append(dot);
+  }
+  const label=charts[chart][1]+' · '+styles[ids[style]].name+(sim?' · 模拟':'');
+  el.querySelector('.tabSummary').replaceChildren(colors,label);
+  el.title=panels[n].title+' · '+nameOf(chart,palette,style,sim);
+  el.setAttribute('aria-label',el.title);
+}
+if(multi){
+  document.body.classList.add('tabbed');$('navigator').hidden=$('scope').hidden=false;
+  $('reset').lastElementChild.textContent='重置本图';$('reset').title='只还原当前图的初始选项';
+  $('reset').setAttribute('aria-label','重置本图');
+  $('download').lastChild.textContent='保存全部方案';$('copy').lastChild.textContent='复制全部方案';
+  panels.forEach((p,n)=>{
+    const button=make('button'),info=make('span','','figInfo');
+    info.append(make('strong',p.title),make('span','','tabSummary'));
+    button.append(make('b',String(n+1).padStart(2,'0')),info);button.onclick=()=>show(n);
+    button.onkeydown=e=>{
+      const target={ArrowRight:n+1,ArrowLeft:n-1,Home:0,End:panels.length-1}[e.key];
+      if(target===undefined||!panels[target])return;
+      e.preventDefault();show(target);$('figures').children[target].focus({preventScroll:true});
+    };
+    $('figures').append(button);refreshTab(n);
+  });
+  $('previous').onclick=()=>show(active-1);$('next').onclick=()=>show(active+1);
+  function arrows(){
+    const strip=$('figures');
+    const overflow=strip.scrollWidth>$('navigator').clientWidth+1;
+    $('previous').hidden=$('next').hidden=!overflow;
+  }
+  arrows();window.addEventListener('resize',arrows);
+}
+$('apply').onclick=()=>{
+  const {style,palette}=views[active],back=!!undo;
+  if(back){views=undo;undo=null}
+  else{undo=views;views=views.map(v=>({...v,style,palette}))}
+  update();
+  statusText(back?'已还原各图原先的期刊和配色。':'已统一期刊和配色，各图的图型和着色方式保持不变。','feedback');
+};
 palettes.forEach(([key,name,colors],k)=>{
   const button=make('button'), swatches=make('span','','swatches');
   button.append(make('span',name,'palname'));
   colors.forEach(c=>{let tile=make('i');tile.style.backgroundColor=c;tile.title=c;swatches.append(tile)});
-  button.prepend(swatches);button.title=name;button.onclick=()=>{j=k;update()};$('palettes').append(button);
+  button.prepend(swatches);button.title=name;button.onclick=()=>edit({palette:k});$('palettes').append(button);
 });
 ids.forEach((key,k)=>{
   const button=make('button',styles[key].name);
   button.title=(key==='jev'?'Journal of Extracellular Vesicles · ':'')+styles[key].hint;
-  button.onclick=()=>{t=k;update()};$('journals').append(button);
+  button.onclick=()=>edit({style:k});$('journals').append(button);
 });
-function display(a,b,c,s,label){
+function display({chart:a,palette:b,style:c,sim:s},label){
   const frame=make('figure','',s?'simulated':'');
   if(label){
-    const caption=make('figcaption'), row=make('div','','row');
+    const caption=make('figcaption','','comparison'),row=make('div','','row');
     row.append(make('b',label+'方案',label==='当前'?'current':''));
     if(label==='固定'){
-      const use=make('button','选用此版');use.id='usePinned';use.onclick=adopt;
-      row.append(use);
+      const use=make('button','选用此版');use.id='usePinned';use.onclick=adopt;row.append(use);
     }
-    caption.append(row,make('div',nameOf(a,b,c)+(demo?(s?' · 模拟显著性':' · 分组着色'):'')));
+    const source=s?'模拟显著性':panels[active].observed?'实测预览':demo?'分组着色':'';
+    caption.append(row,make('div',nameOf(a,b,c)+(source?' · '+source:'')));
     frame.append(caption);
   }
   // Use the same pixels per millimetre for all options, including a pinned chart.
@@ -419,16 +580,27 @@ function display(a,b,c,s,label){
   $('stage').append(frame);
 }
 function update(){
-  for(const [id,current] of [['charts',i],['journals',t],['palettes',j]]){
-    [...$(id).children].forEach((b,k)=>b.setAttribute('aria-pressed',String(current===k)));
+  const {chart:a,palette:j,style:t,sim}=views[active], fixed=pins[active], panel=panels[active];
+  const measured=!!panel.observed&&!sim;
+  if(multi){
+    panels.forEach((_,n)=>refreshTab(n));
+    $('apply').textContent=undo?'撤销统一设置':'将期刊和配色应用到全部';
   }
-  $('chosen').textContent=fixed?'方案对比':charts[i][1];
+  for(const [id,current] of [['charts',panel.charts.indexOf(charts[a][0])],['journals',t],['palettes',j]]){
+    [...$(id).children].forEach((btn,k)=>btn.setAttribute('aria-pressed',String(current===k)));
+  }
+  $('chosen').textContent=multi?panel.title:fixed?'方案对比':charts[a][1];
+  $('badge').textContent=fixed&&panel.observed&&sim!==fixed.sim?'实测与模拟对比':
+    measured?'实测数据 · 预览':'示意图 · 非实验数据';
+  $('badge').classList.toggle('measured',measured&&!fixed?.sim);
   $('summary').textContent=fixed?'左侧已固定，修改选项会更新右侧。':
-    [styles[ids[t]].name,palettes[j][1],...(demo?[sim?'显著性着色（模拟）':'分组着色']:[])].join(' · ');
+    multi?nameOf(a,j,t,sim):[styles[ids[t]].name,palettes[j][1],...(demo?[sim?'显著性着色（模拟）':'分组着色']:[])].join(' · ');
+  $('modes').hidden=!panel.significance;
+  $('groupMode').textContent=panel.observed?'实测分组':'分组着色';
   $('groupMode').setAttribute('aria-pressed',String(!sim));
   $('sigMode').setAttribute('aria-pressed',String(sim));
-  $('simNote').hidden=!(sim||fixed?.[3]);
-  $('simNote').textContent=demo?.caption||'';
+  $('simNote').hidden=!(sim||fixed?.sim);
+  $('simNote').textContent=(panel.observed?'显著性演示使用独立的模拟数据。':'')+(demo?.caption||'');
   if(demo && $('palettes').dataset.mode!==String(sim)){
     $('palettes').dataset.mode=String(sim);
     [...$('palettes').children].forEach((btn,b)=>{
@@ -440,14 +612,15 @@ function update(){
   $('styleInfo').textContent=p.hint+(p.body_pt?'　'+p.body_pt+' pt · 多面板 '+(p.uppercase?'A B C':'a b c'):'');
   const stage=$('stage');
   if(fixed && !stage.classList.contains('split')){
-    stage.replaceChildren();display(...fixed,'固定');
+    stage.replaceChildren();display(fixed,'固定');
   }else if(fixed)stage.lastElementChild.remove();
   else stage.replaceChildren();
   stage.classList.toggle('split',!!fixed);
+  display(views[active],fixed?'当前':'');
   $('pinLabel').textContent=fixed?'结束对比':'固定对比';$('pin').setAttribute('aria-pressed',String(!!fixed));
-  display(i,j,t,sim,fixed?'当前':'');
-  $('detail').textContent=(fixed?'当前方案　':'')+charts[i][2];
+  $('detail').replaceChildren(make('strong',multi?charts[a][1]:fixed?'当前方案　':''),charts[a][2]+(measured&&panel.note?' '+panel.note:''));
   statusText(sim?'只保存样式，正式图需核实实际比较结果。':
+    multi?'切换图稿会保留选择，关闭页面前请保存全部方案。':
     fixed?'保存或复制当前方案，也可选用左侧固定方案。':'复制方案发回对话，或保存到本地以便下次打开。');
 }
 function statusText(text,state=''){
@@ -461,27 +634,27 @@ function activate(tab){
   revealPalette();
 }
 function revealPalette(){
-  const panel=$('palettes'), target=panel.children[j];
+  const panel=$('palettes'), target=panel.children[views[active].palette];
   if(!panel.clientHeight)return;
   const diff=target.getBoundingClientRect().top-panel.getBoundingClientRect().top;
   if(diff<0 || diff+target.offsetHeight>panel.clientHeight)
     panel.scrollTop+=diff-(panel.clientHeight-target.offsetHeight)/2;
 }
 for(const tab of $('tabs').children)tab.onclick=()=>activate(tab);
-$('pin').onclick=()=>{fixed=fixed?null:[i,j,t,sim];update()};
+$('pin').onclick=()=>{pins[active]=pins[active]?null:{...views[active]};update()};
 $('reset').onclick=()=>{
-  i=0;j=0;t=0;fixed=null;sim=false;$('palettes').scrollTop=0;
+  views[active]=defaults(panels[active]);pins[active]=null;undo=null;$('palettes').scrollTop=0;
   activate($('tabs').firstElementChild);update();
 };
 function adopt(){
-  [i,j,t,sim]=fixed;fixed=null;
+  views[active]=pins[active];pins[active]=null;undo=null;
   if($('viewer').open)closeViewer();
   update();revealPalette();$('pin').focus({preventScroll:true});
   statusText('已选用固定方案。','feedback');
 }
 $('expand').onclick=()=>{
-  $('zoomTitle').textContent=$('chosen').textContent+' · 示意图';
-  $('zoomInfo').textContent='非实验数据　'+(sim||fixed?.[3]?demo.caption:fixed?'两版按同一比例显示。':$('summary').textContent);
+  $('zoomTitle').textContent=$('chosen').textContent+' · '+$('badge').textContent;
+  $('zoomInfo').textContent=$('simNote').hidden?$('summary').textContent:$('simNote').textContent;
   $('expanded').append($('stage'));$('viewer').showModal();
   $('expanded').scrollTop=0;
 };
@@ -490,53 +663,74 @@ function closeViewer(){
 }
 $('closeZoom').onclick=closeViewer;
 $('viewer').oncancel=event=>{event.preventDefault();closeViewer()};
-function choice(){
-  const base={figure:stem,chart:charts[i][0],journal_style:ids[t],palette:palettes[j][0]};
-  if(sim)return {...base,color_mode:'significance',significance_colors:sigColors(j),selection:nameOf(i,j,t)+' · 显著性着色'};
-  const colors=palettes[j][2];
+function setting({chart:a,palette:b,style:c,sim:s},n){
+  const {key,title}=panels[n];
+  const base={...(multi?{key,title}:{figure:stem}),chart:charts[a][0],journal_style:ids[c],palette:palettes[b][0]};
+  if(s)return {...base,color_mode:'significance',significance_colors:sigColors(b),selection:nameOf(a,b,c)+' · 显著性着色'};
+  const colors=palettes[b][2];
   const color_map=roles.length?Object.fromEntries(roles.map(([key],k)=>[key,colors[k]])):undefined;
-  return {...base,color_mode:'group',colors,color_map,selection:nameOf(i,j,t)};
+  return {...base,color_mode:'group',colors,color_map,selection:nameOf(a,b,c)};
 }
-// Read identifiers and check assignments. Never import plotted values or markup.
+function choice(){
+  if(!multi)return setting(views[0],0);
+  return {figure:stem,active_panel:panels[active].key,panels:views.map(setting)};
+}
+// Validate every panel before replacing any selection. Accept older shared-style plans.
 function restore(p){
   if(p?.figure!==stem)throw Error('这份方案属于其他图稿。');
-  const a=charts.findIndex(([key])=>key===p.chart), b=palettes.findIndex(([key])=>key===p.palette);
-  const c=ids.indexOf(p.journal_style===undefined?'original':p.journal_style);
-  const s=p.color_mode==='significance';
-  const supported=s?!!demo:p.color_mode===undefined||p.color_mode==='group';
-  if(a<0||b<0||c<0||!supported)
-    throw Error('当前页面没有这份方案中的选项。');
+  const incoming=multi?p.panels:[p];
+  const target=multi&&p.active_panel!==undefined?panels.findIndex(x=>x.key===p.active_panel):0;
+  if(target<0||!Array.isArray(incoming)||incoming.length!==panels.length)
+    throw Error('请核对图稿名称和数量。');
   const matches=(x,y)=>x && typeof x==='object' && Object.keys(x).length===Object.keys(y).length &&
     Object.entries(y).every(([k,v])=>x[k]===v);
-  const colors=palettes[b][2];
-  const expected=Object.fromEntries(roles.map(([k],n)=>[k,colors[n]]));
-  const valid=s?matches(p.significance_colors,sigColors(b)):
-    Array.isArray(p.colors)&&matches(p.colors,colors)&&(p.color_map===undefined||matches(p.color_map,expected));
-  if(!valid)
-    throw Error('方案配色与本页不一致，已保留当前选择。');
-  [i,j,t,sim]=[a,b,c,s];update();revealPalette();
+  const next=panels.map((panel,n)=>{
+    const v=incoming[n],styleSpec=multi&&p.palette!==undefined?p:v;
+    const chart=indexOfChart(v?.chart),palette=palettes.findIndex(([key])=>key===styleSpec?.palette);
+    const style=ids.indexOf(!multi&&styleSpec?.journal_style===undefined?'original':styleSpec?.journal_style);
+    const sim=v?.color_mode==='significance';
+    if(!v || palette<0 || style<0 || !panel.charts.includes(v.chart) ||
+       (multi&&(v.key!==panel.key||v.title!==panel.title)) ||
+       (sim?!panel.significance:v.color_mode!=='group'&&(multi||v.color_mode!==undefined)))
+      throw Error('请核对图名、图型和风格，已保留当前选择。');
+    const colors=palettes[palette][2], expected=Object.fromEntries(roles.map(([k],n)=>[k,colors[n]]));
+    const mapOK=styleSpec.color_map===undefined?(!multi||!roles.length):matches(styleSpec.color_map,expected);
+    if(sim?!matches(styleSpec.significance_colors,sigColors(palette)):
+       !Array.isArray(styleSpec.colors)||!matches(styleSpec.colors,colors)||!mapOK)
+      throw Error('方案配色与本页不一致，已保留当前选择。');
+    return {chart,palette,style,sim};
+  });
+  views=next;
+  if(multi)pins.fill(null);
+  show(target);
 }
 $('load').onclick=()=>$('choiceFile').click();
 $('choiceFile').onchange=async e=>{
   const file=e.target.files[0];e.target.value='';
   if(!file)return;
   try{
-    if(file.size>65536)throw Error('请打开本页保存的 JSON 方案。');
+    if(file.size>Math.max(65536,panels.length*2048))throw Error('请打开本页保存的 JSON 方案。');
     restore(JSON.parse((await file.text()).replace(/^\uFEFF/,'')));
-    statusText('已打开方案。'+(sim?'正式图仍需核实实际比较结果。':''),'feedback');
+    statusText('已打开方案。'+(views.some(v=>v.sim)?'正式图仍需核实实际比较结果。':''),'feedback');
   }catch(err){statusText(err instanceof SyntaxError?'请选择有效的 JSON 方案文件。':err.message,'error')}
 };
 $('download').onclick=()=>{
   const choiceFile=new Blob([JSON.stringify(choice(),null,2)],{type:'application/json'});
   const a=make('a'), url=URL.createObjectURL(choiceFile);
-  a.href=url; a.download=[stem,charts[i][0],ids[t],palettes[j][0]].join('_')+(sim?'_significance':'')+'.json';
+  const {chart,palette,style,sim}=views[active];
+  a.href=url;a.download=multi?stem+'_panels.json':
+    [stem,charts[chart][0],ids[style],palettes[palette][0]].join('_')+(sim?'_significance':'')+'.json';
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
   statusText('已请求下载方案，可通过「打开方案」载入。','feedback');
 };
+function describe(s){
+  const mapping=s.color_map?roles.map(([key,label])=>(multi?key:label)+'='+s.color_map[key]):[...(s.colors||[])];
+  if(s.color_mode==='significance')mapping.push('显著性按真实比较结果着色，需核实检验与阈值。');
+  return s.selection+'（'+s.chart+' / '+s.journal_style+' / '+s.palette+'） '+mapping.join(' ');
+}
 $('copy').onclick=async()=>{
-  const s=choice(), mapping=sim?['按真实比较结果着色，需核实检验与阈值。']:
-    s.color_map?roles.map(([key,label])=>label+'='+s.color_map[key]):s.colors;
-  const msg=model.title+'｜'+s.selection+'（'+s.chart+' / '+s.journal_style+' / '+s.palette+'） '+mapping.join(' ');
+  const s=choice();
+  const msg=multi?[model.title,...s.panels.map((v,n)=>(n+1)+'. '+v.title+'｜'+describe(v))].join('\n'):model.title+'｜'+describe(s);
   try{await navigator.clipboard.writeText(msg);statusText('已复制当前方案，可粘贴到对话中。','feedback')}
   catch{
     statusText('请手动复制下方选中的方案。');
@@ -545,6 +739,6 @@ $('copy').onclick=async()=>{
     const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
   }
 };
-update();
+show(0);
 </script>
 </html>
